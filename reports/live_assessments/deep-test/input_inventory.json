@@ -1,0 +1,252 @@
+[
+  {
+    "action": "http://127.0.0.1:8888/scenario/1",
+    "fields": [
+      {
+        "name": "name",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/1"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/2",
+    "fields": [
+      {
+        "name": "q",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/2"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/3",
+    "fields": [
+      {
+        "name": "url",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/3"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/4",
+    "fields": [
+      {
+        "name": "username",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/4"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/5",
+    "fields": [
+      {
+        "name": "msg",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/5"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/6",
+    "fields": [
+      {
+        "name": "q",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/6"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/8",
+    "fields": [
+      {
+        "name": "author",
+        "type": "text"
+      },
+      {
+        "name": "comment",
+        "type": "text"
+      }
+    ],
+    "method": "post",
+    "page": "http://127.0.0.1:8888/scenario/8"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/8/clear",
+    "fields": [],
+    "method": "post",
+    "page": "http://127.0.0.1:8888/scenario/8"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/9",
+    "fields": [
+      {
+        "name": "uid",
+        "type": "hidden"
+      },
+      {
+        "name": "name",
+        "type": "text"
+      },
+      {
+        "name": "bio",
+        "type": "text"
+      },
+      {
+        "name": "website",
+        "type": "text"
+      }
+    ],
+    "method": "post",
+    "page": "http://127.0.0.1:8888/scenario/9"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/10",
+    "fields": [
+      {
+        "name": "content",
+        "type": "text"
+      }
+    ],
+    "method": "post",
+    "page": "http://127.0.0.1:8888/scenario/10"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/11",
+    "fields": [
+      {
+        "name": "file",
+        "type": "file"
+      }
+    ],
+    "method": "post",
+    "page": "http://127.0.0.1:8888/scenario/11"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/13",
+    "fields": [
+      {
+        "name": "lang",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/13"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/17",
+    "fields": [
+      {
+        "name": "q",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/17"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/18",
+    "fields": [
+      {
+        "name": "q",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/18"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/19",
+    "fields": [
+      {
+        "name": "q",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/19"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/20",
+    "fields": [
+      {
+        "name": "pin",
+        "type": "text"
+      },
+      {
+        "name": "btn",
+        "type": "submit"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/20"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/21",
+    "fields": [
+      {
+        "name": "svg",
+        "type": "text"
+      }
+    ],
+    "method": "post",
+    "page": "http://127.0.0.1:8888/scenario/21"
+  },
+  {
+    "action": "http://127.0.0.1:8888/api/user",
+    "fields": [
+      {
+        "name": "name",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/22"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/23",
+    "fields": [
+      {
+        "name": "q",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/23"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/24",
+    "fields": [
+      {
+        "name": "content",
+        "type": "text"
+      }
+    ],
+    "method": "post",
+    "page": "http://127.0.0.1:8888/scenario/24"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/25",
+    "fields": [
+      {
+        "name": "pin",
+        "type": "text"
+      },
+      {
+        "name": "btn",
+        "type": "submit"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/25"
+  }
+]

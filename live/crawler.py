@@ -12,11 +12,18 @@ from __future__ import annotations
 
 import re
 from collections import deque
-from urllib.parse import urljoin, urlparse, urlunparse, parse_qsl, urlencode
+from urllib.parse import urljoin, urlparse, urlunparse, parse_qsl
 
 from live.scope import Enforcer
 
 _JS_ROUTE = re.compile(r"""["'](/[A-Za-z0-9_\-/]{1,80}(?:\?[^"']*)?)["']""")
+_JS_FETCH = re.compile(r"""(?:fetch|axios\.\w+|\.ajax|\$\.\w+)\s*\(\s*["'`]([^"'`]{5,200})["'`]""")
+_JS_PARAM = re.compile(r"""(?:getParam|searchParams\.get|URLSearchParams.*?\.get)\s*\(\s*["'](\w{1,40})["']""")
+_HIDDEN_PARAM = re.compile(r"""(?:param|key|field|name)\s*[:=]\s*["'](\w{2,30})["']""")
+
+# Headers commonly reflected in responses (XSS injection points)
+INJECTABLE_HEADERS = ("Referer", "X-Forwarded-For", "X-Forwarded-Host",
+                      "User-Agent", "Origin", "X-Original-URL", "X-Rewrite-URL")
 
 
 def _norm_route(url: str) -> str:
@@ -36,6 +43,10 @@ def crawl(enforcer: Enforcer, seed: str | None = None, timeout_ms: int = 4000) -
     forms: list[dict] = []
     graph: list[dict] = []
     js_routes: set[str] = set()
+    postmsg_handlers: set[str] = set()
+    hidden_params: set[str] = set()
+    reflected_headers: set[tuple[str, str]] = set()
+    dom_sinks: list[dict] = []
     q = deque([(start, 0)])
 
     with sync_playwright() as pw:
@@ -95,9 +106,52 @@ def crawl(enforcer: Enforcer, seed: str | None = None, timeout_ms: int = 4000) -
                     cand = urljoin(final, m)
                     if scope.in_scope(cand)[0]:
                         js_routes.add(_norm_route(cand))
+                if ('addEventListener' in body and ('"message"' in body or "'message'" in body)) or 'onmessage' in body:
+                    postmsg_handlers.add(final)
+                # Auto-recon: extract fetch/ajax endpoints and hidden params from JS
+                for m in _JS_FETCH.findall(body):
+                    cand = urljoin(final, m)
+                    if scope.in_scope(cand)[0]:
+                        js_routes.add(_norm_route(cand))
+                for m in _JS_PARAM.findall(body):
+                    hidden_params.add(m)
+                for m in _HIDDEN_PARAM.findall(body):
+                    if m.lower() not in ("true", "false", "null", "undefined", "this", "type", "name"):
+                        hidden_params.add(m)
+                # Fallback: if DOM yields no forms, extract from raw HTML (handles malformed pages
+                # where the HTML parser drops forms due to upstream parsing errors)
+                if not fdefs and body:
+                    raw_forms = re.findall(
+                        r'<form[^>]*\bmethod\s*=\s*["\']?(\w+)["\']?[^>]*>(.*?)</form>',
+                        body, re.I | re.S)
+                    for method, fbody in raw_forms:
+                        raw_fields = re.findall(
+                            r'<(?:input|textarea|select)[^>]*\bname\s*=\s*["\']?(\w+)["\']?',
+                            fbody, re.I)
+                        if raw_fields:
+                            fields = [{"name": n, "type": "text"} for n in raw_fields]
+                            forms.append({"page": final, "action": final,
+                                          "method": method.lower(), "fields": fields})
+                # Detect reflected headers: check if common header names appear in response
+                if body:
+                    for hdr in INJECTABLE_HEADERS:
+                        if hdr.lower() in body.lower():
+                            reflected_headers.add((final, hdr))
+                # Detect DOM sinks: eval(), jQuery $(), new Function()
+                if body:
+                    import re as _re
+                    if _re.search(r'\beval\s*\(', body):
+                        dom_sinks.append({"url": final, "type": "eval", "param": "input"})
+                    if (_re.search(r'\$\s*\(', body) and
+                            ("jquery" in body.lower() or "jQuery" in body)):
+                        dom_sinks.append({"url": final, "type": "jquery", "param": "tab"})
         finally:
             browser.close()
-    return {"routes": routes, "forms": forms, "graph": graph, "js_routes": sorted(js_routes)}
+    return {"routes": routes, "forms": forms, "graph": graph, "js_routes": sorted(js_routes),
+            "postmsg_handlers": sorted(postmsg_handlers),
+            "hidden_params": sorted(hidden_params),
+            "reflected_headers": sorted(reflected_headers),
+            "dom_sinks": dom_sinks}
 
 
 def map_inputs(crawl_result: dict) -> list[dict]:
@@ -105,14 +159,20 @@ def map_inputs(crawl_result: dict) -> list[dict]:
     cands: list[dict] = []
     seen = set()
 
-    def add(url, param, method, itype, delivery, content_type="", source="", auth="none"):
+    def add(url, param, method, itype, delivery, content_type="", source="", auth="none",
+            fields=None, sink_type=""):
         key = (_norm_route(url), param, method, delivery)
         if key in seen:
             return
         seen.add(key)
-        cands.append({"url": url, "param": param, "method": method, "input_type": itype,
-                      "delivery": delivery, "content_type": content_type, "discovery_source": source,
-                      "auth_state": auth, "context": "unknown"})
+        rec = {"url": url, "param": param, "method": method, "input_type": itype,
+               "delivery": delivery, "content_type": content_type, "discovery_source": source,
+               "auth_state": auth, "context": "unknown"}
+        if fields:
+            rec["fields"] = fields
+        if sink_type:
+            rec["sink_type"] = sink_type
+        cands.append(rec)
 
     for r in crawl_result["routes"]:
         for k, _ in parse_qsl(urlparse(r["url"]).query, keep_blank_values=True):
@@ -121,11 +181,28 @@ def map_inputs(crawl_result: dict) -> list[dict]:
         for k, _ in parse_qsl(urlparse(jr).query, keep_blank_values=True):
             add(jr, k, "GET", "GET parameter", "query", source="js-route")
     for f in crawl_result["forms"]:
-        for field in f["fields"]:
+        form_fields = f.get("fields", [])
+        for field_def in form_fields:
             delivery = "query" if f["method"] == "get" else "form"
-            add(f["action"], field["name"], f["method"].upper(), "POST form field" if f["method"] == "post"
-                else "GET parameter", delivery, source="form")
+            add(f["action"], field_def["name"], f["method"].upper(),
+                "POST form field" if f["method"] == "post" else "GET parameter",
+                delivery, source="form", fields=form_fields)
     # DOM-source candidates: every route is also a DOM candidate (hash-delivered)
     for r in crawl_result["routes"]:
         add(r["url"], "#", "GET", "URL fragment (DOM)", "hash", source="dom-source")
+    # PostMessage handler candidates
+    for url in crawl_result.get("postmsg_handlers", []):
+        add(url, "postMessage", "GET", "postMessage handler", "postmessage", source="postmsg-handler")
+    # Hidden params discovered in JS source
+    for param in crawl_result.get("hidden_params", []):
+        for r in crawl_result["routes"]:
+            add(r["url"], param, "GET", "hidden JS parameter", "query", source="js-param-discovery")
+    # HTTP header injection candidates
+    for url, header in crawl_result.get("reflected_headers", []):
+        add(url, header, "GET", "HTTP header", "header", source="header-reflection")
+    # DOM sink candidates from page source analysis
+    for sink_info in crawl_result.get("dom_sinks", []):
+        add(sink_info["url"], sink_info.get("param", "input"), "GET",
+            f"DOM sink ({sink_info['type']})", "query", source="dom-sink",
+            sink_type=sink_info["type"])
     return cands

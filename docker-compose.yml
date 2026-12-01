@@ -1,0 +1,34 @@
+services:
+  testapp:
+    build:
+      context: .
+      target: testapp
+    ports:
+      - "127.0.0.1:8098:8098"  # deliberately vulnerable — never expose publicly
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8098/')"]
+      interval: 5s
+      retries: 3
+
+  scorer:
+    build:
+      context: .
+      target: scorer
+    ports:
+      - "127.0.0.1:8099:8099"
+    volumes:
+      - ./benchmarks/live_v2:/app/benchmarks/live_v2:ro
+      - leaderboard:/app/data
+
+  bench:
+    build:
+      context: .
+      target: bench
+    depends_on:
+      testapp:
+        condition: service_healthy
+    volumes:
+      - ./reports:/app/reports
+
+volumes:
+  leaderboard:

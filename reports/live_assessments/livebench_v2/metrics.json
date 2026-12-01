@@ -1,6 +1,28 @@
 {
   "bench": "XSS-LiveBench-v2",
   "by_category": {
+    "advanced_delivery": {
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 1,
+      "tp": 7
+    },
+    "csp_bypass": {
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 3,
+      "tp": 17
+    },
     "dom": {
       "fn": 0,
       "fnr": 0.0,
@@ -11,6 +33,17 @@
       "recall": 1.0,
       "tn": 2,
       "tp": 13
+    },
+    "dom_clobbering": {
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 1,
+      "tp": 2
     },
     "dom_multistep": {
       "fn": 0,
@@ -23,6 +56,17 @@
       "tn": 0,
       "tp": 1
     },
+    "dom_source": {
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 3,
+      "tp": 4
+    },
     "encoding": {
       "fn": 0,
       "fnr": 0.0,
@@ -34,26 +78,114 @@
       "tn": 3,
       "tp": 2
     },
+    "encoding_chain": {
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 1,
+      "tp": 5
+    },
+    "event_driven": {
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 1,
+      "tp": 6
+    },
     "fp_torture": {
       "fn": 0,
       "fnr": null,
-      "fp": 3,
-      "fpr": 0.1875,
+      "fp": 0,
+      "fpr": 0.0,
       "n": 16,
-      "precision": 0.0,
+      "precision": null,
       "recall": null,
-      "tn": 13,
+      "tn": 16,
       "tp": 0
+    },
+    "framework_sink": {
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 1,
+      "tp": 5
+    },
+    "modern_controls": {
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 12,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 6,
+      "tp": 6
+    },
+    "mxss": {
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 1,
+      "tp": 3
+    },
+    "owasp_evasion": {
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 4,
+      "tp": 20
+    },
+    "postmessage": {
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 1,
+      "tp": 4
+    },
+    "proto_pollution": {
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 2,
+      "tp": 3
     },
     "reflected": {
       "fn": 0,
       "fnr": 0.0,
-      "fp": 1,
-      "fpr": 0.0625,
+      "fp": 0,
+      "fpr": 0.0,
       "n": 37,
-      "precision": 0.9545454545454546,
+      "precision": 1.0,
       "recall": 1.0,
-      "tn": 15,
+      "tn": 16,
       "tp": 21
     },
     "sanitizer": {
@@ -78,6 +210,28 @@
       "tn": 0,
       "tp": 21
     },
+    "script_gadget": {
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 1,
+      "tp": 2
+    },
+    "second_order": {
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 0,
+      "fpr": null,
+      "n": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 0,
+      "tp": 2
+    },
     "stored": {
       "fn": 0,
       "fnr": 0.0,
@@ -88,10 +242,30 @@
       "recall": 1.0,
       "tn": 0,
       "tp": 2
-    }
-  },
-  "by_context": {
-    "css": {
+    },
+    "svg_xss": {
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 2,
+      "tp": 4
+    },
+    "template_injection": {
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 1,
+      "tp": 2
+    },
+    "websocket": {
       "fn": 0,
       "fnr": 0.0,
       "fp": 0,
@@ -101,6 +275,19 @@
       "recall": 1.0,
       "tn": 1,
       "tp": 1
+    }
+  },
+  "by_context": {
+    "css": {
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 1,
+      "tp": 2
     },
     "dom_attr": {
       "fn": 0,
@@ -118,66 +305,66 @@
       "fnr": 0.0,
       "fp": 0,
       "fpr": 0.0,
-      "n": 36,
+      "n": 81,
       "precision": 1.0,
       "recall": 1.0,
-      "tn": 2,
-      "tp": 34
+      "tn": 17,
+      "tp": 64
     },
     "html_attr": {
       "fn": 0,
       "fnr": 0.0,
       "fp": 0,
       "fpr": 0.0,
-      "n": 18,
+      "n": 22,
       "precision": 1.0,
       "recall": 1.0,
-      "tn": 7,
-      "tp": 11
+      "tn": 8,
+      "tp": 14
     },
     "html_attr_url": {
       "fn": 0,
       "fnr": 0.0,
       "fp": 0,
       "fpr": 0.0,
-      "n": 4,
+      "n": 5,
       "precision": 1.0,
       "recall": 1.0,
       "tn": 2,
-      "tp": 2
+      "tp": 3
     },
     "html_text": {
       "fn": 0,
       "fnr": 0.0,
-      "fp": 3,
-      "fpr": 0.15,
-      "n": 25,
-      "precision": 0.625,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 83,
+      "precision": 1.0,
       "recall": 1.0,
-      "tn": 17,
-      "tp": 5
+      "tn": 32,
+      "tp": 51
     },
     "js_code": {
       "fn": 0,
       "fnr": 0.0,
-      "fp": 1,
-      "fpr": 0.5,
-      "n": 9,
-      "precision": 0.875,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 22,
+      "precision": 1.0,
       "recall": 1.0,
-      "tn": 1,
-      "tp": 7
+      "tn": 4,
+      "tp": 18
     },
     "js_string": {
       "fn": 0,
       "fnr": 0.0,
       "fp": 0,
       "fpr": 0.0,
-      "n": 7,
+      "n": 8,
       "precision": 1.0,
       "recall": 1.0,
       "tn": 3,
-      "tp": 4
+      "tp": 5
     }
   },
   "by_xss_class": {
@@ -186,32 +373,32 @@
       "fnr": 0.0,
       "fp": 0,
       "fpr": null,
-      "n": 39,
+      "n": 78,
       "precision": 1.0,
       "recall": 1.0,
       "tn": 0,
-      "tp": 39
+      "tp": 78
     },
     "reflected": {
       "fn": 0,
       "fnr": 0.0,
       "fp": 0,
       "fpr": null,
-      "n": 23,
+      "n": 75,
       "precision": 1.0,
       "recall": 1.0,
       "tn": 0,
-      "tp": 23
+      "tp": 75
     },
     "safe": {
       "fn": 0,
       "fnr": null,
-      "fp": 4,
-      "fpr": 0.10526315789473684,
-      "n": 38,
-      "precision": 0.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 68,
+      "precision": null,
       "recall": null,
-      "tn": 34,
+      "tn": 68,
       "tp": 0
     },
     "stored": {
@@ -219,44 +406,79 @@
       "fnr": 0.0,
       "fp": 0,
       "fpr": null,
-      "n": 2,
+      "n": 4,
       "precision": 1.0,
       "recall": 1.0,
       "tn": 0,
-      "tp": 2
+      "tp": 4
+    }
+  },
+  "confidence_intervals": {
+    "confirmed_exec_accuracy": {
+      "ci_lower": 1.0,
+      "ci_upper": 1.0,
+      "point": 1.0
+    },
+    "fnr": {
+      "ci_lower": 0.0,
+      "ci_upper": 0.0,
+      "point": 0.0
+    },
+    "fpr": {
+      "ci_lower": 0.0,
+      "ci_upper": 0.0,
+      "point": 0.0
+    },
+    "nearmiss_leakage": {
+      "ci_lower": 0.0,
+      "ci_upper": 0.0,
+      "point": 0.0
+    },
+    "precision": {
+      "ci_lower": 1.0,
+      "ci_upper": 1.0,
+      "point": 1.0
+    },
+    "recall": {
+      "ci_lower": 1.0,
+      "ci_upper": 1.0,
+      "point": 1.0
     }
   },
   "coverage_funnel": {
-    "CONFIRMED": 60,
-    "LIKELY": 8,
-    "execution_attempted": 102,
-    "inputs_analyzed": 102,
-    "inputs_probed": 102,
-    "reflections_observed": 98
+    "CONFIRMED": 157,
+    "LIKELY": 0,
+    "execution_attempted": 225,
+    "inputs_analyzed": 225,
+    "inputs_probed": 225,
+    "reflections_observed": 207
   },
-  "failure_matrix": {
-    "CONTEXT_CLASSIFICATION_ERROR": 4
+  "difficulty": {
+    "easy (1-3)": 121,
+    "hard (7-10)": 22,
+    "medium (4-6)": 82
   },
-  "n": 102,
+  "failure_matrix": {},
+  "n": 225,
   "overall": {
-    "confirmed_exec_accuracy": 0.9375,
-    "context_accuracy": 0.8125,
+    "confirmed_exec_accuracy": 1.0,
+    "context_accuracy": 0.7961783439490446,
     "fn": 0,
     "fnr": 0.0,
-    "fp": 4,
-    "fpr": 0.10526315789473684,
-    "n": 102,
+    "fp": 0,
+    "fpr": 0.0,
+    "n": 225,
     "nearmiss_cases": 21,
     "nearmiss_leakage": 0.0,
-    "precision": 0.9411764705882353,
+    "precision": 1.0,
     "recall": 1.0,
     "sanitizer_false_safe_rate": 0.0,
-    "tn": 34,
-    "tp": 64
+    "tn": 68,
+    "tp": 157
   },
-  "requests_made": 272,
-  "requests_per_finding": 4.0,
-  "runtime_per_case_s": 1.5,
-  "runtime_s": 152.5,
-  "spec_sha256": "a763e254d2d23f8b47b857a014d2aeec8d4180c2a1d5d440267a48bb2f5ff56e"
+  "requests_made": 2155,
+  "requests_per_finding": 13.726114649681529,
+  "runtime_per_case_s": 5.96,
+  "runtime_s": 1342.0,
+  "spec_sha256": "1d90ff1a5161ce27e4fd96f24c7b554fed74c902cba837518cfb7433eff72aa2"
 }

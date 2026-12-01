@@ -111,7 +111,9 @@ def verify_dom_case(case: dict, payload: str = PAYLOAD, timeout_ms: int = 3000) 
 def run_probe_on_url(url: str, marker: str, delivery: str = "query", param: str = "q",
                      timeout_ms: int = 4000, extra_headers: dict | None = None,
                      cookies: list | None = None, raw_signature: str = "",
-                     interactions: list | None = None) -> dict:
+                     interactions: list | None = None,
+                     postmessage_payload: str = "",
+                     window_name_payload: str = "") -> dict:
     """AUTHORITATIVE live execution check. Navigates a real (in-scope) URL with the probe already
     embedded in `url`, installs a per-marker sentinel (window.__X), and reports what the BROWSER
     actually did: reflection in HTML source, reflection in the live DOM, whether execution fired
@@ -128,7 +130,7 @@ def run_probe_on_url(url: str, marker: str, delivery: str = "query", param: str 
     result = {"requested_url": url, "final_url": None, "status": None,
               "reflected_html": False, "reflected_dom": False, "executed": False,
               "raw_reflected": False, "console": [], "marker": marker,
-              "interactions_performed": []}
+              "interactions_performed": [], "response_headers": {}}
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         try:
@@ -142,10 +144,20 @@ def run_probe_on_url(url: str, marker: str, delivery: str = "query", param: str 
             page.add_init_script("window.__X = window.__X || {};")
             msgs = []
             page.on("console", lambda m: msgs.append({"type": m.type, "text": m.text[:300]}))
+            if window_name_payload:
+                page.goto("about:blank")
+                page.evaluate(f"window.name = {json.dumps(window_name_payload)}")
             resp = page.goto(url, wait_until="load", timeout=timeout_ms)
             page.wait_for_timeout(250)
+            if postmessage_payload:
+                page.evaluate(f"window.postMessage({json.dumps(postmessage_payload)}, '*')")
+                page.wait_for_timeout(200)
             result["status"] = resp.status if resp else None
             result["final_url"] = page.url
+            try:
+                result["response_headers"] = {h: v for h, v in resp.headers.items()} if resp else {}
+            except Exception:
+                result["response_headers"] = {}
             try:
                 # RAW server response body — reflection/encoding must be judged on what the server
                 # actually sent, not on the browser-normalized DOM (which re-quotes attributes etc.).
@@ -178,6 +190,9 @@ def run_probe_on_url(url: str, marker: str, delivery: str = "query", param: str 
                             elif act == "submit":
                                 page.eval_on_selector_all("form",
                                     "els=>els.forEach(f=>{try{f.requestSubmit?f.requestSubmit():f.submit()}catch(_){}})")
+                            elif act == "postmessage":
+                                pm = postmessage_payload or marker
+                                page.evaluate(f"window.postMessage({json.dumps(pm)}, '*')")
                             result["interactions_performed"].append(act)
                             page.wait_for_timeout(80)
                             if page.evaluate(f"!!(window.__X && window.__X['{marker}'])"):
@@ -186,7 +201,9 @@ def run_probe_on_url(url: str, marker: str, delivery: str = "query", param: str 
                         except Exception:
                             pass
                 # dangerous signature must survive UNENCODED (and not backslash-escaped) in the raw
-                # body, or be present in the live DOM, to be considered live.
+                # server response to be considered live. We check only raw_body, not dom_txt,
+                # because DOM outerHTML re-encodes entities and text nodes render decoded
+                # entities literally — creating false matches for properly-escaped pages.
                 if raw_signature:
                     def _unescaped(body, sig):
                         i = body.find(sig)
@@ -195,12 +212,13 @@ def run_probe_on_url(url: str, marker: str, delivery: str = "query", param: str 
                                 return True
                             i = body.find(sig, i + 1)
                         return False
-                    result["raw_reflected"] = _unescaped(raw_body, raw_signature) or _unescaped(dom_txt, raw_signature)
+                    result["raw_reflected"] = _unescaped(raw_body, raw_signature)
                 # surrounding source window around the marker (raw body preferred), for context class.
                 src_for_ctx = raw_body if marker in raw_body else (dom_txt if marker in dom_txt else "")
                 if src_for_ctx:
                     j = src_for_ctx.find(marker)
                     result["context_window"] = src_for_ctx[max(0, j - 90):j + len(marker) + 40]
+                result["page_source_snippet"] = (raw_body or dom_txt or "")[:8000]
             except Exception as e:
                 result["error"] = str(e)
             result["console"] = msgs[:20]

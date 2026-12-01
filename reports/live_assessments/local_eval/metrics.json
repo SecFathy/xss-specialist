@@ -14,7 +14,7 @@
     "tn": 5,
     "tp": 6
   },
-  "context_accuracy": 1.0,
+  "context_accuracy": 0.8333333333333334,
   "fnr": 0.0,
   "fpr": 0.0,
   "n": 11,
@@ -23,8 +23,8 @@
   "nearmiss_leakage": 0.0,
   "precision": 1.0,
   "recall": 1.0,
-  "requests_made": 26,
-  "requests_per_finding": 4.333333333333333,
-  "runtime_per_route_s": 1.24,
-  "runtime_s": 13.7
+  "requests_made": 30,
+  "requests_per_finding": 5.0,
+  "runtime_per_route_s": 1.43,
+  "runtime_s": 15.7
 }

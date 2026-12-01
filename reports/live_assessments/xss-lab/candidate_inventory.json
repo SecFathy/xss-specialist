@@ -1,0 +1,1112 @@
+[
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "form",
+    "fields": [
+      {
+        "name": "q",
+        "type": "text"
+      }
+    ],
+    "input_type": "GET parameter",
+    "method": "GET",
+    "param": "q",
+    "url": "http://127.0.0.1:8888/scenario/1"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "form",
+    "discovery_source": "form",
+    "fields": [
+      {
+        "name": "name",
+        "type": "text"
+      },
+      {
+        "name": "message",
+        "type": "text"
+      }
+    ],
+    "input_type": "POST form field",
+    "method": "POST",
+    "param": "name",
+    "url": "http://127.0.0.1:8888/scenario/2"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "form",
+    "discovery_source": "form",
+    "fields": [
+      {
+        "name": "name",
+        "type": "text"
+      },
+      {
+        "name": "message",
+        "type": "text"
+      }
+    ],
+    "input_type": "POST form field",
+    "method": "POST",
+    "param": "message",
+    "url": "http://127.0.0.1:8888/scenario/2"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "form",
+    "fields": [
+      {
+        "name": "color",
+        "type": "text"
+      }
+    ],
+    "input_type": "GET parameter",
+    "method": "GET",
+    "param": "color",
+    "url": "http://127.0.0.1:8888/scenario/4"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "form",
+    "fields": [
+      {
+        "name": "username",
+        "type": "text"
+      }
+    ],
+    "input_type": "GET parameter",
+    "method": "GET",
+    "param": "username",
+    "url": "http://127.0.0.1:8888/scenario/5"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "form",
+    "fields": [
+      {
+        "name": "url",
+        "type": "url"
+      }
+    ],
+    "input_type": "GET parameter",
+    "method": "GET",
+    "param": "url",
+    "url": "http://127.0.0.1:8888/scenario/6"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "form",
+    "discovery_source": "form",
+    "fields": [
+      {
+        "name": "name",
+        "type": "text"
+      },
+      {
+        "name": "bio",
+        "type": "text"
+      },
+      {
+        "name": "website",
+        "type": "text"
+      }
+    ],
+    "input_type": "POST form field",
+    "method": "POST",
+    "param": "name",
+    "url": "http://127.0.0.1:8888/scenario/8"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "form",
+    "discovery_source": "form",
+    "fields": [
+      {
+        "name": "name",
+        "type": "text"
+      },
+      {
+        "name": "bio",
+        "type": "text"
+      },
+      {
+        "name": "website",
+        "type": "text"
+      }
+    ],
+    "input_type": "POST form field",
+    "method": "POST",
+    "param": "bio",
+    "url": "http://127.0.0.1:8888/scenario/8"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "form",
+    "discovery_source": "form",
+    "fields": [
+      {
+        "name": "name",
+        "type": "text"
+      },
+      {
+        "name": "bio",
+        "type": "text"
+      },
+      {
+        "name": "website",
+        "type": "text"
+      }
+    ],
+    "input_type": "POST form field",
+    "method": "POST",
+    "param": "website",
+    "url": "http://127.0.0.1:8888/scenario/8"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "form",
+    "fields": [
+      {
+        "name": "q",
+        "type": "text"
+      }
+    ],
+    "input_type": "GET parameter",
+    "method": "GET",
+    "param": "q",
+    "url": "http://127.0.0.1:8888/scenario/9"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "form",
+    "fields": [
+      {
+        "name": "q",
+        "type": "text"
+      }
+    ],
+    "input_type": "GET parameter",
+    "method": "GET",
+    "param": "q",
+    "url": "http://127.0.0.1:8888/scenario/10"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "hash",
+    "discovery_source": "dom-source",
+    "input_type": "URL fragment (DOM)",
+    "method": "GET",
+    "param": "#",
+    "url": "http://127.0.0.1:8888"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "hash",
+    "discovery_source": "dom-source",
+    "input_type": "URL fragment (DOM)",
+    "method": "GET",
+    "param": "#",
+    "url": "http://127.0.0.1:8888/scenario/1"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "hash",
+    "discovery_source": "dom-source",
+    "input_type": "URL fragment (DOM)",
+    "method": "GET",
+    "param": "#",
+    "url": "http://127.0.0.1:8888/scenario/2"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "hash",
+    "discovery_source": "dom-source",
+    "input_type": "URL fragment (DOM)",
+    "method": "GET",
+    "param": "#",
+    "url": "http://127.0.0.1:8888/scenario/3"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "hash",
+    "discovery_source": "dom-source",
+    "input_type": "URL fragment (DOM)",
+    "method": "GET",
+    "param": "#",
+    "url": "http://127.0.0.1:8888/scenario/4"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "hash",
+    "discovery_source": "dom-source",
+    "input_type": "URL fragment (DOM)",
+    "method": "GET",
+    "param": "#",
+    "url": "http://127.0.0.1:8888/scenario/5"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "hash",
+    "discovery_source": "dom-source",
+    "input_type": "URL fragment (DOM)",
+    "method": "GET",
+    "param": "#",
+    "url": "http://127.0.0.1:8888/scenario/6"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "hash",
+    "discovery_source": "dom-source",
+    "input_type": "URL fragment (DOM)",
+    "method": "GET",
+    "param": "#",
+    "url": "http://127.0.0.1:8888/scenario/7"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "hash",
+    "discovery_source": "dom-source",
+    "input_type": "URL fragment (DOM)",
+    "method": "GET",
+    "param": "#",
+    "url": "http://127.0.0.1:8888/scenario/8"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "hash",
+    "discovery_source": "dom-source",
+    "input_type": "URL fragment (DOM)",
+    "method": "GET",
+    "param": "#",
+    "url": "http://127.0.0.1:8888/scenario/9"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "hash",
+    "discovery_source": "dom-source",
+    "input_type": "URL fragment (DOM)",
+    "method": "GET",
+    "param": "#",
+    "url": "http://127.0.0.1:8888/scenario/10"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "hash",
+    "discovery_source": "dom-source",
+    "input_type": "URL fragment (DOM)",
+    "method": "GET",
+    "param": "#",
+    "url": "http://127.0.0.1:8888/"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "bio",
+    "url": "http://127.0.0.1:8888"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "bio",
+    "url": "http://127.0.0.1:8888/scenario/1"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "bio",
+    "url": "http://127.0.0.1:8888/scenario/2"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "bio",
+    "url": "http://127.0.0.1:8888/scenario/3"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "bio",
+    "url": "http://127.0.0.1:8888/scenario/4"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "bio",
+    "url": "http://127.0.0.1:8888/scenario/5"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "bio",
+    "url": "http://127.0.0.1:8888/scenario/6"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "bio",
+    "url": "http://127.0.0.1:8888/scenario/7"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "bio",
+    "url": "http://127.0.0.1:8888/scenario/8"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "bio",
+    "url": "http://127.0.0.1:8888/scenario/9"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "bio",
+    "url": "http://127.0.0.1:8888/scenario/10"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "bio",
+    "url": "http://127.0.0.1:8888/"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "color",
+    "url": "http://127.0.0.1:8888"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "color",
+    "url": "http://127.0.0.1:8888/scenario/1"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "color",
+    "url": "http://127.0.0.1:8888/scenario/2"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "color",
+    "url": "http://127.0.0.1:8888/scenario/3"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "color",
+    "url": "http://127.0.0.1:8888/scenario/5"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "color",
+    "url": "http://127.0.0.1:8888/scenario/6"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "color",
+    "url": "http://127.0.0.1:8888/scenario/7"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "color",
+    "url": "http://127.0.0.1:8888/scenario/8"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "color",
+    "url": "http://127.0.0.1:8888/scenario/9"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "color",
+    "url": "http://127.0.0.1:8888/scenario/10"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "color",
+    "url": "http://127.0.0.1:8888/"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "message",
+    "url": "http://127.0.0.1:8888"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "message",
+    "url": "http://127.0.0.1:8888/scenario/1"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "message",
+    "url": "http://127.0.0.1:8888/scenario/2"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "message",
+    "url": "http://127.0.0.1:8888/scenario/3"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "message",
+    "url": "http://127.0.0.1:8888/scenario/4"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "message",
+    "url": "http://127.0.0.1:8888/scenario/5"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "message",
+    "url": "http://127.0.0.1:8888/scenario/6"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "message",
+    "url": "http://127.0.0.1:8888/scenario/7"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "message",
+    "url": "http://127.0.0.1:8888/scenario/8"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "message",
+    "url": "http://127.0.0.1:8888/scenario/9"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "message",
+    "url": "http://127.0.0.1:8888/scenario/10"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "message",
+    "url": "http://127.0.0.1:8888/"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "url",
+    "url": "http://127.0.0.1:8888"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "url",
+    "url": "http://127.0.0.1:8888/scenario/1"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "url",
+    "url": "http://127.0.0.1:8888/scenario/2"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "url",
+    "url": "http://127.0.0.1:8888/scenario/3"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "url",
+    "url": "http://127.0.0.1:8888/scenario/4"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "url",
+    "url": "http://127.0.0.1:8888/scenario/5"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "url",
+    "url": "http://127.0.0.1:8888/scenario/7"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "url",
+    "url": "http://127.0.0.1:8888/scenario/8"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "url",
+    "url": "http://127.0.0.1:8888/scenario/9"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "url",
+    "url": "http://127.0.0.1:8888/scenario/10"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "url",
+    "url": "http://127.0.0.1:8888/"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "username",
+    "url": "http://127.0.0.1:8888"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "username",
+    "url": "http://127.0.0.1:8888/scenario/1"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "username",
+    "url": "http://127.0.0.1:8888/scenario/2"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "username",
+    "url": "http://127.0.0.1:8888/scenario/3"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "username",
+    "url": "http://127.0.0.1:8888/scenario/4"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "username",
+    "url": "http://127.0.0.1:8888/scenario/6"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "username",
+    "url": "http://127.0.0.1:8888/scenario/7"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "username",
+    "url": "http://127.0.0.1:8888/scenario/8"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "username",
+    "url": "http://127.0.0.1:8888/scenario/9"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "username",
+    "url": "http://127.0.0.1:8888/scenario/10"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "username",
+    "url": "http://127.0.0.1:8888/"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "website",
+    "url": "http://127.0.0.1:8888"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "website",
+    "url": "http://127.0.0.1:8888/scenario/1"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "website",
+    "url": "http://127.0.0.1:8888/scenario/2"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "website",
+    "url": "http://127.0.0.1:8888/scenario/3"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "website",
+    "url": "http://127.0.0.1:8888/scenario/4"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "website",
+    "url": "http://127.0.0.1:8888/scenario/5"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "website",
+    "url": "http://127.0.0.1:8888/scenario/6"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "website",
+    "url": "http://127.0.0.1:8888/scenario/7"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "website",
+    "url": "http://127.0.0.1:8888/scenario/8"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "website",
+    "url": "http://127.0.0.1:8888/scenario/9"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "website",
+    "url": "http://127.0.0.1:8888/scenario/10"
+  },
+  {
+    "auth_state": "none",
+    "content_type": "",
+    "context": "unknown",
+    "delivery": "query",
+    "discovery_source": "js-param-discovery",
+    "input_type": "hidden JS parameter",
+    "method": "GET",
+    "param": "website",
+    "url": "http://127.0.0.1:8888/"
+  }
+]

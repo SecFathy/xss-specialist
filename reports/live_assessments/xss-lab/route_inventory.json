@@ -1,0 +1,74 @@
+[
+  {
+    "depth": 0,
+    "final_url": "http://127.0.0.1:8888/",
+    "status": 200,
+    "url": "http://127.0.0.1:8888"
+  },
+  {
+    "depth": 1,
+    "final_url": "http://127.0.0.1:8888/scenario/1",
+    "status": 200,
+    "url": "http://127.0.0.1:8888/scenario/1"
+  },
+  {
+    "depth": 1,
+    "final_url": "http://127.0.0.1:8888/scenario/2",
+    "status": 200,
+    "url": "http://127.0.0.1:8888/scenario/2"
+  },
+  {
+    "depth": 1,
+    "final_url": "http://127.0.0.1:8888/scenario/3",
+    "status": 200,
+    "url": "http://127.0.0.1:8888/scenario/3"
+  },
+  {
+    "depth": 1,
+    "final_url": "http://127.0.0.1:8888/scenario/4",
+    "status": 200,
+    "url": "http://127.0.0.1:8888/scenario/4"
+  },
+  {
+    "depth": 1,
+    "final_url": "http://127.0.0.1:8888/scenario/5",
+    "status": 200,
+    "url": "http://127.0.0.1:8888/scenario/5"
+  },
+  {
+    "depth": 1,
+    "final_url": "http://127.0.0.1:8888/scenario/6",
+    "status": 200,
+    "url": "http://127.0.0.1:8888/scenario/6"
+  },
+  {
+    "depth": 1,
+    "final_url": "http://127.0.0.1:8888/scenario/7",
+    "status": 200,
+    "url": "http://127.0.0.1:8888/scenario/7"
+  },
+  {
+    "depth": 1,
+    "final_url": "http://127.0.0.1:8888/scenario/8",
+    "status": 200,
+    "url": "http://127.0.0.1:8888/scenario/8"
+  },
+  {
+    "depth": 1,
+    "final_url": "http://127.0.0.1:8888/scenario/9",
+    "status": 200,
+    "url": "http://127.0.0.1:8888/scenario/9"
+  },
+  {
+    "depth": 1,
+    "final_url": "http://127.0.0.1:8888/scenario/10",
+    "status": 200,
+    "url": "http://127.0.0.1:8888/scenario/10"
+  },
+  {
+    "depth": 2,
+    "final_url": "http://127.0.0.1:8888/",
+    "status": 200,
+    "url": "http://127.0.0.1:8888/"
+  }
+]
