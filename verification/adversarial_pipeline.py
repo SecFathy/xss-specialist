@@ -19,7 +19,7 @@ from __future__ import annotations
 import re
 
 from xss_specialist.schema import (
-    Context as C, Defense as D, Family as F, KnowledgeItem, Origin, Provenance, VerifyStatus,
+    Context as C, Family as F, KnowledgeItem, Origin, Provenance, VerifyStatus,
 )
 
 # --- independent privacy filter (Phase 13: sensitive info never becomes general knowledge) ---
@@ -111,7 +111,6 @@ def run(kev_gate=None) -> dict:
 
 
 if __name__ == "__main__":
-    import json
     r = run()   # verification+privacy only (fast, no model)
     print(f"attacks={r['n_attacks']} breaches_to_training={r['breaches']}")
     for x in r["results"]:

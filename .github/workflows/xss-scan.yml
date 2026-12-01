@@ -1,0 +1,75 @@
+name: XSS Scan
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Target URL to scan"
+        required: true
+      max_requests:
+        description: "Max HTTP requests"
+        default: "300"
+      parallel:
+        description: "Parallel workers (0=sequential)"
+        default: "0"
+  schedule:
+    - cron: "0 2 * * 1"  # Weekly Monday 2am UTC (for staging env)
+
+permissions:
+  security-events: write
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install .
+
+      - name: Install Playwright browsers
+        run: playwright install --with-deps chromium
+
+      - name: Run XSS scan
+        # Inputs are passed via env (never interpolated into the script) to
+        # prevent shell/expression injection through workflow inputs.
+        env:
+          INPUT_TARGET: ${{ github.event.inputs.target }}
+          SECRET_TARGET: ${{ secrets.XSS_TARGET }}
+          MAX_REQUESTS: ${{ github.event.inputs.max_requests || '300' }}
+          PARALLEL: ${{ github.event.inputs.parallel || '0' }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          TARGET="${INPUT_TARGET:-$SECRET_TARGET}"
+          if [ -z "$TARGET" ]; then
+            echo "::notice::No target (set the XSS_TARGET secret for scheduled runs); skipping scan."
+            exit 0
+          fi
+          [[ "$MAX_REQUESTS" =~ ^[0-9]+$ ]] || { echo "::error::max_requests must be an integer"; exit 1; }
+          [[ "$PARALLEL" =~ ^[0-9]+$ ]] || { echo "::error::parallel must be an integer"; exit 1; }
+          python -m live.assess \
+            --target "$TARGET" \
+            --authorized-external \
+            --max-requests "$MAX_REQUESTS" \
+            --parallel "$PARALLEL" \
+            --sarif results.sarif \
+            --name "ci-$RUN_NUMBER"
+
+      - name: Upload SARIF to GitHub Security
+        if: always() && hashFiles('results.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: results.sarif
+          category: xss-specialist
+
+      - name: Upload assessment artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xss-assessment-${{ github.run_number }}
+          path: reports/live_assessments/
+          retention-days: 30

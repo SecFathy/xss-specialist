@@ -1,0 +1,14 @@
+{
+  "candidates_tested": 0,
+  "confirmed": 0,
+  "coverage_limitations": "Synthetic/authorized scope only; POST bodies and headers probed only when enabled; execution requiring user interaction (hover/click) may yield LIKELY not CONFIRMED.",
+  "inconclusive": 0,
+  "inputs_discovered": 0,
+  "js_routes_discovered": 0,
+  "likely": 0,
+  "not_vulnerable": 0,
+  "out_of_scope_blocked": 0,
+  "requests_made": 1,
+  "routes_discovered": 0,
+  "target": "http://localhost:8098"
+}

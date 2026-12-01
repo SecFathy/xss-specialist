@@ -38,6 +38,7 @@ class Finding:
     impact: str = ""
     remediation: str = ""
     evidence_refs: list = field(default_factory=list)
+    csp_summary: dict = field(default_factory=dict)
 
 
 def correlate(candidate: dict, marker_ev: dict, exec_evs: list, sanitizer_verdict,
@@ -61,6 +62,28 @@ def correlate(candidate: dict, marker_ev: dict, exec_evs: list, sanitizer_verdic
     elif raw_live and san_status != "VERIFIED_SAFE":
         # dangerous payload survived unencoded into a live context, no execution confirmation yet
         status, conf = LIKELY, 0.6
+        # CSP downgrade handled in pipeline after scriptless probes get a chance
+        # Downgrade: raw evidence only from probes not designed for this context
+        # (e.g. img-onerror surviving inside a <script> comment is inert)
+        _JS_CTXS = ("js_string", "js_code", "js_block_comment", "js_line_comment")
+        _JS_NOTES = ("js ", "script close", "js-code", "eval", "semicolon",
+                     "js block comment", "js line comment", "comment breakout")
+        if (status == LIKELY and ctx in _JS_CTXS
+                and exec_evs and not any(e.get("executed") for e in exec_evs)):
+            js_raw = any(
+                e.get("raw_reflected")
+                and any(k in e.get("probe_note", "") for k in _JS_NOTES)
+                for e in exec_evs
+            )
+            # For block/line comments, a </script> tag breakout is always valid
+            # (it escapes the entire script element, not just the JS context)
+            if ctx in ("js_block_comment", "js_line_comment") and not js_raw:
+                js_raw = any(
+                    e.get("raw_reflected") and "</script>" in (e.get("probe_payload", "") or "").lower()
+                    for e in exec_evs
+                )
+            if not js_raw:
+                status, conf = NOT_VULNERABLE, 0.15
     elif blocked:
         status, conf = INCONCLUSIVE, 0.2
     elif reflected and not raw_live:

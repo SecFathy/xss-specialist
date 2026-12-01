@@ -54,7 +54,7 @@ def score(records: list[dict], preds: list[dict]) -> dict:
                 ctx_total += 1
                 ctx_correct += (p["context"] == r["context"])
     decided_n = n - cnt["abstain"]
-    tp, tn, fp, fn = cnt["tp"], cnt["tn"], cnt["fp"], cnt["fn"]
+    tp, fp, fn = cnt["tp"], cnt["fp"], cnt["fn"]
     n_vuln = sum(r["vulnerable"] for r in records)
     n_safe = n - n_vuln
     prec = tp / (tp + fp) if (tp + fp) else 0.0

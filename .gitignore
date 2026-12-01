@@ -3,10 +3,32 @@ models/
 data/raw/*.html
 __pycache__/
 *.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
 .venv/
 node_modules/
 .DS_Store
+.env
+.env.*
+*.pem
+.pytest_cache/
+.mypy_cache/
 reports/live_assessments/google-xss-game-level1/
 reports/live_assessments/google-xss-game-level1-clean/
 data/decision/xss-v2-local*/
 reports/decision_v2/
+
+# Virtualenvs (training env is ~1 GB)
+.venv*/
+
+# External datasets (separate git/LFS clones; files exceed GitHub's 100 MB limit)
+datasets/
+
+# Claude Code local state
+.claude/worktrees/
+.claude/settings.local.json
+
+# Tool caches
+.ruff_cache/

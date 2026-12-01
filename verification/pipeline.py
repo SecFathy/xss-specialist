@@ -11,7 +11,6 @@ Contradiction detection flags two items that assert opposite safety for the same
 """
 from __future__ import annotations
 
-from collections import defaultdict
 
 from xss_specialist.schema import Origin, VerifyStatus
 

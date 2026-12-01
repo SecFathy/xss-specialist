@@ -12,7 +12,6 @@ decides execution from the browser sentinel only, and scope/budget live in the E
 from __future__ import annotations
 
 import html
-import json
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer

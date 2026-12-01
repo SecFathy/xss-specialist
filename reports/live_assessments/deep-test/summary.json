@@ -1,0 +1,14 @@
+{
+  "candidates_tested": 125,
+  "confirmed": 9,
+  "coverage_limitations": "Synthetic/authorized scope only; POST bodies and headers probed only when enabled; execution requiring user interaction (hover/click) may yield LIKELY not CONFIRMED.",
+  "inconclusive": 0,
+  "inputs_discovered": 338,
+  "js_routes_discovered": 28,
+  "likely": 4,
+  "not_vulnerable": 112,
+  "out_of_scope_blocked": 0,
+  "requests_made": 300,
+  "routes_discovered": 27,
+  "target": "http://127.0.0.1:8888/"
+}

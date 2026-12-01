@@ -1,0 +1,19 @@
+{
+  "allowed_hosts": [
+    "127.0.0.1"
+  ],
+  "allowed_prefixes": [
+    "/"
+  ],
+  "allowed_subdomains": [],
+  "auth": {},
+  "authorized_external": false,
+  "base_url": "http://127.0.0.1:8888/",
+  "cookies": [],
+  "enable_header_injection": false,
+  "excluded_paths": [],
+  "extra_headers": {},
+  "max_depth": 3,
+  "max_requests": 300,
+  "rate_limit_rps": 5.0
+}

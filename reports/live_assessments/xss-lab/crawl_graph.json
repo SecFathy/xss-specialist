@@ -1,0 +1,157 @@
+[
+  {
+    "from": "http://127.0.0.1:8888",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/1"
+  },
+  {
+    "from": "http://127.0.0.1:8888",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/2"
+  },
+  {
+    "from": "http://127.0.0.1:8888",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/3"
+  },
+  {
+    "from": "http://127.0.0.1:8888",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/4"
+  },
+  {
+    "from": "http://127.0.0.1:8888",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/5"
+  },
+  {
+    "from": "http://127.0.0.1:8888",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/6"
+  },
+  {
+    "from": "http://127.0.0.1:8888",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/7"
+  },
+  {
+    "from": "http://127.0.0.1:8888",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/8"
+  },
+  {
+    "from": "http://127.0.0.1:8888",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/9"
+  },
+  {
+    "from": "http://127.0.0.1:8888",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/10"
+  },
+  {
+    "from": "http://127.0.0.1:8888/scenario/1",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/"
+  },
+  {
+    "from": "http://127.0.0.1:8888/scenario/2",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/"
+  },
+  {
+    "from": "http://127.0.0.1:8888/scenario/3",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/"
+  },
+  {
+    "from": "http://127.0.0.1:8888/scenario/4",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/"
+  },
+  {
+    "from": "http://127.0.0.1:8888/scenario/5",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/"
+  },
+  {
+    "from": "http://127.0.0.1:8888/scenario/6",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/"
+  },
+  {
+    "from": "http://127.0.0.1:8888/scenario/7",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/"
+  },
+  {
+    "from": "http://127.0.0.1:8888/scenario/8",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/"
+  },
+  {
+    "from": "http://127.0.0.1:8888/scenario/8",
+    "in_scope": false,
+    "to": "javascript:alert(1)"
+  },
+  {
+    "from": "http://127.0.0.1:8888/scenario/9",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/"
+  },
+  {
+    "from": "http://127.0.0.1:8888/scenario/10",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/"
+  },
+  {
+    "from": "http://127.0.0.1:8888/",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/1"
+  },
+  {
+    "from": "http://127.0.0.1:8888/",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/2"
+  },
+  {
+    "from": "http://127.0.0.1:8888/",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/3"
+  },
+  {
+    "from": "http://127.0.0.1:8888/",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/4"
+  },
+  {
+    "from": "http://127.0.0.1:8888/",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/5"
+  },
+  {
+    "from": "http://127.0.0.1:8888/",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/6"
+  },
+  {
+    "from": "http://127.0.0.1:8888/",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/7"
+  },
+  {
+    "from": "http://127.0.0.1:8888/",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/8"
+  },
+  {
+    "from": "http://127.0.0.1:8888/",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/9"
+  },
+  {
+    "from": "http://127.0.0.1:8888/",
+    "in_scope": true,
+    "to": "http://127.0.0.1:8888/scenario/10"
+  }
+]

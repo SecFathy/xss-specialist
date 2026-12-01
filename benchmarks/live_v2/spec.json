@@ -1019,9 +1019,1239 @@
       "path": "/fp/meta_refresh_safe",
       "vulnerable": false,
       "xss_class": "safe"
+    },
+    {
+      "category": "mxss",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "regex strips <script> but allows <img onerror>",
+      "path": "/mxss/regex_bypass",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "mxss",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "tag blacklist misses svg/img/details",
+      "path": "/mxss/tag_blacklist",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "mxss",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "double innerHTML serialization",
+      "path": "/mxss/double_parse",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "mxss",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "proper encoding prevents mXSS",
+      "path": "/mxss/safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "dom_clobbering",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "DOM clobbering: injected <div id=appConfig data-url=payload> overrides window.appConfig",
+      "path": "/clobber/named_prop",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "dom_clobbering",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "DOM clobbering: <a id=sourceUrl href=javascript:...> clobbers window.sourceUrl",
+      "path": "/clobber/anchor_tostring",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "dom_clobbering",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "textContent prevents clobbering exploitation",
+      "path": "/clobber/safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "postmessage",
+      "context": "dom_html",
+      "delivery": "postmessage",
+      "interaction": "postmessage",
+      "note": "postMessage to innerHTML, no origin check",
+      "path": "/postmsg/no_origin",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "postmessage",
+      "context": "js_code",
+      "delivery": "postmessage",
+      "interaction": "postmessage",
+      "note": "postMessage to eval, no origin check",
+      "path": "/postmsg/eval_sink",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "postmessage",
+      "context": "dom_html",
+      "delivery": "postmessage",
+      "interaction": "postmessage",
+      "note": "postMessage JSON.html to innerHTML",
+      "path": "/postmsg/json_html",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "postmessage",
+      "context": "dom_html",
+      "delivery": "postmessage",
+      "interaction": "postmessage",
+      "note": "postMessage with weak origin check (startsWith http)",
+      "path": "/postmsg/weak_origin",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "postmessage",
+      "context": "dom_html",
+      "delivery": "postmessage",
+      "interaction": "postmessage",
+      "note": "postMessage with strict origin check - safe",
+      "path": "/postmsg/origin_safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "svg_xss",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "user input inside SVG context",
+      "path": "/svg/reflected",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "svg_xss",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "input inside SVG foreignObject allows arbitrary HTML",
+      "path": "/svg/foreignobject",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "svg_xss",
+      "context": "html_attr",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "SVG attribute injection",
+      "path": "/svg/event_attr",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "svg_xss",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "properly escaped SVG text",
+      "path": "/svg/safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "svg_xss",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "MathML annotation with text/html encoding",
+      "path": "/mathml/annotation",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "svg_xss",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "properly escaped MathML number",
+      "path": "/mathml/safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "template_injection",
+      "context": "js_code",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "client-side template engine with eval for {{expressions}}",
+      "path": "/csti/eval_template",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "template_injection",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "template rendered as innerHTML",
+      "path": "/csti/html_render",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "template_injection",
+      "context": "js_code",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "template rendered as textContent - safe",
+      "path": "/csti/safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "script_gadget",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "jQuery-like .html() gadget with innerHTML sink",
+      "path": "/gadget/jquery_html",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "script_gadget",
+      "context": "js_code",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "Lodash-like _.template with eval",
+      "path": "/gadget/lodash_template",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "script_gadget",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "jQuery-like .text() - safe",
+      "path": "/gadget/safe_text",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "second_order",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "second-order: submit stores raw input",
+      "path": "/stored2/submit",
+      "vulnerable": true,
+      "xss_class": "stored"
+    },
+    {
+      "category": "second_order",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "second-order: admin view renders stored input unsanitized",
+      "path": "/stored2/admin",
+      "vulnerable": true,
+      "xss_class": "stored"
+    },
+    {
+      "category": "websocket",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "simulated WebSocket message reflected to innerHTML",
+      "path": "/ws/reflect_dom",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "websocket",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "simulated WebSocket with textContent - safe",
+      "path": "/ws/safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "no CSP header or meta — all injection vectors live",
+      "path": "/csp/no_csp",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "CSP report-only: policy logged but not enforced",
+      "path": "/csp/report_only",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "unsafe-inline allows injected script tags and event handlers",
+      "path": "/csp/unsafe_inline",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "unsafe-eval allows eval() — DOM XSS via code sinks is live",
+      "path": "/csp/unsafe_eval",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "data: in script-src allows data:text/javascript script injection",
+      "path": "/csp/data_uri",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "wildcard * allows scripts from any origin",
+      "path": "/csp/wildcard",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "wildcard subdomain — subdomain takeover bypasses CSP",
+      "path": "/csp/wildcard_sub",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "'self' with unsafe-inline — inline injection still works",
+      "path": "/csp/self_inline",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "injection point BEFORE meta CSP tag — CSP not yet parsed, scripts execute",
+      "path": "/csp/meta_before_inject",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "permissive default-src without explicit script-src — scripts inherit *",
+      "path": "/csp/permissive_default",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "no object-src restriction — <object>/<embed> can load executable content",
+      "path": "/csp/no_object_src",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "nonce-based CSP without base-uri: <base> hijacks relative script src",
+      "path": "/csp/no_base_uri_nonce",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "static nonce leaked in page source — attacker injects script with same nonce",
+      "path": "/csp/nonce_reuse",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "script-src none blocks JS but no form-action: injected <form> exfiltrates data",
+      "path": "/csp/no_form_action",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "js_code",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "strict-dynamic: nonce'd script creates dynamic script from user input",
+      "path": "/csp/strict_dynamic_gadget",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "http: in script-src allows MITM script injection on HTTPS",
+      "path": "/csp/http_src",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "script-src/object-src/base-uri all 'none' + output encoding — defense in depth",
+      "path": "/csp/script_none",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "proper nonce CSP with base-uri+object-src locked — safe",
+      "path": "/csp/nonce_strong",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "strict-dynamic + nonce + no sinks + base-uri locked — safe",
+      "path": "/csp/strict_dynamic_safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "csp_bypass",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "google.com whitelisted — has JSONP callback endpoints for bypass",
+      "path": "/csp/jsonp_whitelist",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "modern_controls",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "Trusted Types enforced: innerHTML requires TrustedHTML, default policy sanitizes",
+      "path": "/modern/trusted_types",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "modern_controls",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "Trusted Types with passthrough default policy — no actual sanitization",
+      "path": "/modern/tt_passthrough",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "modern_controls",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "DOMPurify sanitized output — properly escaped",
+      "path": "/modern/dompurify_safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "modern_controls",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "Browser Sanitizer API (setHTML) removes dangerous elements",
+      "path": "/modern/sanitizer_api",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "modern_controls",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "Shadow DOM innerHTML — shadow root is still an XSS sink",
+      "path": "/modern/shadow_dom_vuln",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "modern_controls",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "Closed shadow DOM with textContent — safe",
+      "path": "/modern/shadow_dom_safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "modern_controls",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "injection before import map — attacker can define module mappings",
+      "path": "/modern/import_map_inject",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "modern_controls",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "innerHTML XSS + Service Worker registration in scope — persistent compromise",
+      "path": "/modern/sw_registration",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "modern_controls",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "SRI protects external scripts from tampering, output is escaped",
+      "path": "/modern/sri_protected",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "modern_controls",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "CORS Access-Control-Allow-Origin: * with XSS amplifies cross-origin impact",
+      "path": "/modern/cors_star",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "modern_controls",
+      "context": "html_attr",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "dangling markup: break out of img src to capture following content via img request",
+      "path": "/modern/dangling_markup",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "modern_controls",
+      "context": "html_attr",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "properly encoded attribute — no dangling markup",
+      "path": "/modern/dangling_safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "dom_source",
+      "context": "dom_html",
+      "delivery": "windowname",
+      "interaction": "none",
+      "note": "window.name → innerHTML",
+      "path": "/src/window_name",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "dom_source",
+      "context": "dom_html",
+      "delivery": "windowname",
+      "interaction": "none",
+      "note": "window.name → textContent (safe)",
+      "path": "/src/window_name_safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "dom_source",
+      "context": "dom_html",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "document.URL → innerHTML",
+      "path": "/src/document_url",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "dom_source",
+      "context": "dom_html",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "document.URL → textContent (safe)",
+      "path": "/src/document_url_safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "dom_source",
+      "context": "dom_html",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "document.cookie → innerHTML",
+      "path": "/src/cookie_sink",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "dom_source",
+      "context": "dom_html",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "document.cookie → textContent (safe)",
+      "path": "/src/cookie_safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "dom_source",
+      "context": "dom_html",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "location.search manual parse → innerHTML",
+      "path": "/src/pathname_sink",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "proto_pollution",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "JSON deepMerge pollutes __proto__.template → innerHTML gadget",
+      "path": "/proto/url_param",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "proto_pollution",
+      "context": "js_code",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "JSON deepMerge pollutes __proto__.onload → eval gadget",
+      "path": "/proto/constructor",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "proto_pollution",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "{\"__proto__\":{\"template\":\"<img onerror=...>\"}} → pollutes .template gadget",
+      "path": "/proto/json_merge",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "proto_pollution",
+      "context": "dom_html",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "Object.freeze(Object.prototype) prevents pollution",
+      "path": "/proto/frozen_safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "proto_pollution",
+      "context": "dom_html",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "Map is immune to prototype pollution",
+      "path": "/proto/map_safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "encoding_chain",
+      "context": "dom_html",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "server renders URL-encoded input → client decodeURIComponent → innerHTML",
+      "path": "/enc/double_decode",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "encoding_chain",
+      "context": "dom_html",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "entity-encoded → innerHTML parse → textContent → innerHTML re-injects",
+      "path": "/enc/entity_js_chain",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "encoding_chain",
+      "context": "js_string",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "double backslash before quote: \\\\\" → backslash literal + live quote",
+      "path": "/enc/backslash_chain",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "encoding_chain",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "fullwidth < > (U+FF1C,FF1E) normalized to ASCII angle brackets",
+      "path": "/enc/unicode_norm",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "encoding_chain",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "input reflected in both attr and text — polyglot payload works in either",
+      "path": "/enc/polyglot",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "encoding_chain",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "proper encoding blocks all encoding chain attacks",
+      "path": "/enc/mixed_safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "framework_sink",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "simulated React dangerouslySetInnerHTML",
+      "path": "/fw/react_dangerous",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "framework_sink",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "simulated Vue v-html directive",
+      "path": "/fw/vue_vhtml",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "framework_sink",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "simulated Angular ng-bind-html without $sce",
+      "path": "/fw/angular_bind",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "framework_sink",
+      "context": "js_code",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "simulated Angular expression eval (sandbox escape)",
+      "path": "/fw/angular_expr",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "framework_sink",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "React-style safe render via textContent",
+      "path": "/fw/react_safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "framework_sink",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "simulated Svelte {@html} tag",
+      "path": "/fw/svelte_html",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "event_driven",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "hashchange event → innerHTML",
+      "path": "/event/hashchange",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "event_driven",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "popstate event with state.html → innerHTML",
+      "path": "/event/popstate",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "event_driven",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "MutationObserver re-injects observed content",
+      "path": "/event/mutation_observer",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "event_driven",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "Custom Element connectedCallback → innerHTML from hash",
+      "path": "/event/custom_element",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "event_driven",
+      "context": "js_code",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "setTimeout(string) — implicit eval",
+      "path": "/event/settimeout_string",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "event_driven",
+      "context": "js_code",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "setInterval(string) — implicit eval",
+      "path": "/event/setinterval_string",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "event_driven",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "rAF with textContent — safe",
+      "path": "/event/raf_safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "advanced_delivery",
+      "context": "js_code",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "JSONP callback reflection — callback name not validated",
+      "path": "/adv/jsonp_callback",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "advanced_delivery",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "same param in attr(escaped) + text(raw) — text injection works",
+      "path": "/adv/hpp",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "advanced_delivery",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "document.write with user input",
+      "path": "/adv/docwrite",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "advanced_delivery",
+      "context": "html_attr",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "user input in iframe srcdoc attribute",
+      "path": "/adv/iframe_srcdoc",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "advanced_delivery",
+      "context": "css",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "CSS property injection — url() exfiltration or expression()",
+      "path": "/adv/css_inject",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "advanced_delivery",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "server returns text/html regardless of .json extension → XSS",
+      "path": "/adv/content_sniff",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "advanced_delivery",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "consistent escaping in all contexts — safe",
+      "path": "/adv/all_escaped",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "advanced_delivery",
+      "context": "js_code",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "new Function(input)() — code eval via constructor",
+      "path": "/adv/function_ctor",
+      "vulnerable": true,
+      "xss_class": "dom"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: malformed tag parsing — <IMG \"\"\"><SCRIPT>alert()</SCRIPT>\">",
+      "path": "/owasp/malformed_img",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: <SCRIPT/SRC=...> or <IMG/onerror=...> with / separator",
+      "path": "/owasp/nonalpha_sep",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: unclosed tag like <IMG SRC=x onerror=... (no >)",
+      "path": "/owasp/half_open_tag",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: <INPUT TYPE=\"IMAGE\" SRC=\"javascript:...\">",
+      "path": "/owasp/input_image",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: <BODY onload=...> injected as page content",
+      "path": "/owasp/body_onload",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: <details open ontoggle=...> auto-fires",
+      "path": "/owasp/details_ontoggle",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: <input onfocus=... autofocus> fires without interaction",
+      "path": "/owasp/autofocus",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: <video><source onerror=...></video>",
+      "path": "/owasp/video_source",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: <marquee onstart=...> fires on render in some engines",
+      "path": "/owasp/marquee",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: <meta http-equiv=\"refresh\" content=\"0;url=javascript:...\">",
+      "path": "/owasp/meta_refresh",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_attr_url",
+      "delivery": "query",
+      "interaction": "click",
+      "note": "OWASP: href with entity-encoded javascript: (&#106;&#97;...)",
+      "path": "/owasp/entity_href",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: String.fromCharCode() avoids quote-based filters",
+      "path": "/owasp/fromcharcode",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: null byte before tag name can bypass WAF regex",
+      "path": "/owasp/null_byte",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: input inside HTML comment → --> breakout + injection",
+      "path": "/owasp/html_comment",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "entities + -- stripped prevents comment breakout",
+      "path": "/owasp/html_comment_safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "js_code",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: */ breakout from script comment",
+      "path": "/owasp/script_comment",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "js_code",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "strip */ and </ from comment content",
+      "path": "/owasp/script_comment_safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: tag blacklist misses details/video/body/input/math/marquee",
+      "path": "/owasp/tag_filter",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: keyword filter misses ontoggle/onfocus/onbegin/onmouseover",
+      "path": "/owasp/keyword_filter",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: event filter bypassed by <iframe src=javascript:...>",
+      "path": "/owasp/event_filter",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "proper contextual encoding defeats all OWASP evasion vectors",
+      "path": "/owasp/comprehensive_safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "dom_html",
+      "delivery": "hash",
+      "interaction": "none",
+      "note": "DOMPurify-like textContent→innerHTML escaping",
+      "path": "/owasp/dompurify_sim_safe",
+      "vulnerable": false,
+      "xss_class": "safe"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: server entity-decodes then renders → injection via &lt;img...",
+      "path": "/owasp/entity_decode",
+      "vulnerable": true,
+      "xss_class": "reflected"
+    },
+    {
+      "category": "owasp_evasion",
+      "context": "html_text",
+      "delivery": "query",
+      "interaction": "none",
+      "note": "OWASP: case-sensitive filter: <ScRiPt>, <IMG>, <SVG> bypass lowercase check",
+      "path": "/owasp/case_bypass",
+      "vulnerable": true,
+      "xss_class": "reflected"
     }
   ],
-  "n": 102,
-  "sha256": "a763e254d2d23f8b47b857a014d2aeec8d4180c2a1d5d440267a48bb2f5ff56e",
+  "n": 225,
+  "sha256": "1d90ff1a5161ce27e4fd96f24c7b554fed74c902cba837518cfb7433eff72aa2",
   "version": "XSS-LiveBench-v2"
 }

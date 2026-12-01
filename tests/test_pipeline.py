@@ -4,7 +4,7 @@ from pathlib import Path
 
 from xss_specialist import repro, schema
 from xss_specialist import prompt as P
-from benchmarks import cases, nearmiss, adversarial
+from benchmarks import cases, nearmiss
 from evaluation import scorer, promotion
 from verification import adversarial_pipeline as adv
 

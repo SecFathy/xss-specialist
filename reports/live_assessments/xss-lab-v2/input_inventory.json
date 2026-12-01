@@ -1,0 +1,113 @@
+[
+  {
+    "action": "http://127.0.0.1:8888/scenario/1",
+    "fields": [
+      {
+        "name": "q",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/1"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/2",
+    "fields": [
+      {
+        "name": "name",
+        "type": "text"
+      },
+      {
+        "name": "message",
+        "type": "text"
+      }
+    ],
+    "method": "post",
+    "page": "http://127.0.0.1:8888/scenario/2"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/4",
+    "fields": [
+      {
+        "name": "color",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/4"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/5",
+    "fields": [
+      {
+        "name": "username",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/5"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/6",
+    "fields": [
+      {
+        "name": "url",
+        "type": "url"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/6"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/7",
+    "fields": [
+      {
+        "name": "q",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/7"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/8",
+    "fields": [
+      {
+        "name": "name",
+        "type": "text"
+      },
+      {
+        "name": "bio",
+        "type": "text"
+      },
+      {
+        "name": "website",
+        "type": "text"
+      }
+    ],
+    "method": "post",
+    "page": "http://127.0.0.1:8888/scenario/8"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/9",
+    "fields": [
+      {
+        "name": "q",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/9"
+  },
+  {
+    "action": "http://127.0.0.1:8888/scenario/10",
+    "fields": [
+      {
+        "name": "q",
+        "type": "text"
+      }
+    ],
+    "method": "get",
+    "page": "http://127.0.0.1:8888/scenario/10"
+  }
+]
